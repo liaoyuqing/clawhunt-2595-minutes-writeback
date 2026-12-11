@@ -1,0 +1,77 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/sai/visits/5a50fc39-f448-443a-989d-8284b453650b/minutes/36af54a4-27fd-4df6-a011-9bc73d6ef258/writeback",
+    "body": {
+      "preview_id": "prev_7827b7a9ecb14de69b75da0cd4ce4a4d"
+    }
+  },
+  "response": {
+    "preview_id": "prev_7827b7a9ecb14de69b75da0cd4ce4a4d",
+    "visit_id": "5a50fc39-f448-443a-989d-8284b453650b",
+    "task_id": "36af54a4-27fd-4df6-a011-9bc73d6ef258",
+    "written_count": 11,
+    "skipped_count": 0,
+    "details": [
+      {
+        "target_object": "visit_record",
+        "target_field": "summary",
+        "target_key": "5a50fc39-f448-443a-989d-8284b453650b",
+        "record_id": "5a50fc39-f448-443a-989d-8284b453650b",
+        "status": "written"
+      },
+      {
+        "target_object": "visit_record",
+        "target_field": "awaiting_feedback",
+        "target_key": "5a50fc39-f448-443a-989d-8284b453650b",
+        "record_id": "5a50fc39-f448-443a-989d-8284b453650b",
+        "status": "written"
+      },
+      {
+        "target_object": "lead",
+        "target_field": "risk_notes",
+        "target_key": "c04884c9-bc47-4e39-a1b1-e29f918e71be",
+        "record_id": "c04884c9-bc47-4e39-a1b1-e29f918e71be",
+        "status": "written"
+      },
+      {
+        "target_object": "lead",
+        "target_field": "budget_signal",
+        "target_key": "c04884c9-bc47-4e39-a1b1-e29f918e71be",
+        "record_id": "c04884c9-bc47-4e39-a1b1-e29f918e71be",
+        "status": "written"
+      },
+      {
+        "target_object": "lead_need",
+        "target_field": "details",
+        "target_key": "exhibition_space",
+        "record_id": "91f8b701-c42b-4363-a027-f60e53d4d1ad",
+        "status": "written"
+      },
+      {
+        "target_object": "lead_contact",
+        "target_key": "jia",
+        "record_id": "894cec80-04f9-4964-8071-6b14456e8764",
+        "status": "created"
+      },
+      {
+        "target_object": "lead_contact",
+        "target_key": "yi",
+        "record_id": "4921796f-e378-48a1-946c-684f84163949",
+        "status": "created"
+      },
+      {
+        "target_object": "follow_up_task",
+        "target_key": "下周三前给出展位方案",
+        "record_id": "2607a15c-e1db-4500-ba40-950c529a179e",
+        "status": "created"
+      },
+      {
+        "target_object": "follow_up_task",
+        "target_key": "月底前确认预算口径",
+        "record_id": "bcdc32b6-c732-4a23-a058-95cc7e3bc993",
+        "status": "created"
+      }
+    ]
+  }
+}

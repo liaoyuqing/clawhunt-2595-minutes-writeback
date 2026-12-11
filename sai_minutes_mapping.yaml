@@ -1,0 +1,117 @@
+# 纪要 -> CRM 字段映射规则（唯一事实源）
+# 改映射只改本文件，不改代码；缺键会在应用启动时直接报错。
+version: "1.0"
+namespace: sai_minutes_mapping
+timezone: "Asia/Shanghai"
+
+# 纪要结构化 JSON 的段落名 -> 语义
+source_fields:
+  summary: 拜访摘要
+  needs: 需求清单
+  decision_makers: 决策人清单
+  next_steps: 后续动作清单
+  objections: 异议清单
+  budget_signal: 预算信号
+
+# 目标对象：每个 target 对应一张 CRM 表与一组字段
+targets:
+
+  visit_record:
+    description: 拜访记录
+    table: sai_visits
+    identity_column: id
+    fields:
+      summary:
+        label: 拜访记录正文
+        column: summary
+        source: summary
+        type: text
+      awaiting_feedback:
+        label: 待对方反馈
+        column: awaiting_feedback
+        source: next_steps
+        type: text
+        aggregate: join_semicolon
+        filter:
+          owner_side: 对方
+
+  lead:
+    description: 线索
+    table: sai_leads
+    identity_column: id
+    fields:
+      risk_notes:
+        label: 线索风险备注
+        column: risk_notes
+        source: objections
+        type: text
+        aggregate: join_semicolon
+      budget_signal:
+        label: 线索预算信号
+        column: budget_signal
+        source: budget_signal
+        type: text
+
+  lead_need:
+    description: 线索需求明细（按 need_type 归并）
+    table: sai_lead_needs
+    identity_column: id
+    source: needs
+    merge:
+      key_column: need_type
+      key_source: [need_type]
+      dedupe: by_key
+      create_values: {}
+    fields:
+      details:
+        label: 需求明细
+        column: details
+        source: details
+        type: text
+        aggregate: join_lines
+
+  lead_contact:
+    description: 线索联系人角色
+    table: sai_lead_contacts
+    identity_column: id
+    source: decision_makers
+    merge:
+      key_column: contact_key
+      key_source: [contact_key, name]
+      dedupe: by_key
+      create_values:
+        name: name
+    fields:
+      role:
+        label: 联系人角色
+        column: role
+        source: role
+        type: text
+        aggregate: join_semicolon
+
+  follow_up_task:
+    description: 跟进待办（仅我方负责的事项）
+    table: sai_follow_up_tasks
+    identity_column: id
+    source: next_steps
+    filter:
+      owner_side: 我方
+    merge:
+      key_column: task_key
+      key_source: [task_key, text]
+      dedupe: by_key
+      create_values:
+        title: text
+    fields:
+      owner_id:
+        label: 待办负责人
+        column: owner_id
+        source: owner_id
+        type: text
+        default_source: visit.owner_id
+      due_date:
+        label: 待办截止日期
+        column: due_date
+        source: due
+        type: date
+        resolve: relative_date

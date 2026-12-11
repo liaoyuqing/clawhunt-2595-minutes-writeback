@@ -1,0 +1,27 @@
+# 依赖与缓存目录（不入库）
+.venv/
+node_modules/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# 内部需求快照与会话标识（不入库）
+REQUIREMENT.md
+session-id.txt
+clean/
+
+# 运行期产物
+*.log
+!docs/checks/*.log
+.env
+.env.*
+!.env.example
+*.sqlite3
+# 内部复核与本地资产描述（不入库）
+REVIEW*.md
+assets.json
+internal/

@@ -1,0 +1,176 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/sai/visits/5a50fc39-f448-443a-989d-8284b453650b/minutes/36af54a4-27fd-4df6-a011-9bc73d6ef258/writeback-preview",
+    "payload": {
+      "summary": "客户对本季度展示位有明确意向，预算约三十万元。",
+      "needs": [
+        {
+          "need_type": "exhibition_space",
+          "details": "需要 2 个标准展示位，为期 3 个月"
+        },
+        {
+          "need_type": "exhibition_space",
+          "details": "另需 1 个临时展位用于路演"
+        }
+      ],
+      "decision_makers": [
+        {
+          "name": "客户方甲",
+          "role": "决策人",
+          "contact_key": "jia"
+        },
+        {
+          "name": "客户方乙",
+          "role": "影响者",
+          "contact_key": "yi"
+        }
+      ],
+      "next_steps": [
+        {
+          "text": "下周三前给出展位方案",
+          "owner_side": "我方",
+          "due": "下周三"
+        },
+        {
+          "text": "月底前确认预算口径",
+          "owner_side": "我方",
+          "due": "月底前"
+        },
+        {
+          "text": "客户内部评审后反馈",
+          "owner_side": "对方"
+        }
+      ],
+      "objections": [
+        "担心周末人流不足",
+        "认为报价偏高"
+      ],
+      "budget_signal": "预算约三十万元，四季度可追加"
+    }
+  },
+  "response": {
+    "preview_id": "prev_7827b7a9ecb14de69b75da0cd4ce4a4d",
+    "visit_id": "5a50fc39-f448-443a-989d-8284b453650b",
+    "task_id": "36af54a4-27fd-4df6-a011-9bc73d6ef258",
+    "expires_in_seconds": 1800,
+    "cache_backend": "Redis 预览缓存（TTL 1800 秒）",
+    "summary": {
+      "create": 6,
+      "update": 5,
+      "skip": 0
+    },
+    "items": [
+      {
+        "operation": "update",
+        "target_object": "visit_record",
+        "target_field": "summary",
+        "target_key": "5a50fc39-f448-443a-989d-8284b453650b",
+        "current_value": null,
+        "new_value": "客户对本季度展示位有明确意向，预算约三十万元。",
+        "reason": "按映射规则写回目标字段「拜访记录正文」",
+        "label": "拜访记录正文"
+      },
+      {
+        "operation": "update",
+        "target_object": "visit_record",
+        "target_field": "awaiting_feedback",
+        "target_key": "5a50fc39-f448-443a-989d-8284b453650b",
+        "current_value": null,
+        "new_value": "客户内部评审后反馈",
+        "reason": "（仅取 owner_side 为我方以外的动作）",
+        "label": "待对方反馈"
+      },
+      {
+        "operation": "update",
+        "target_object": "lead",
+        "target_field": "risk_notes",
+        "target_key": "c04884c9-bc47-4e39-a1b1-e29f918e71be",
+        "current_value": null,
+        "new_value": "担心周末人流不足；认为报价偏高",
+        "reason": "按映射规则写回目标字段「线索风险备注」",
+        "label": "线索风险备注"
+      },
+      {
+        "operation": "update",
+        "target_object": "lead",
+        "target_field": "budget_signal",
+        "target_key": "c04884c9-bc47-4e39-a1b1-e29f918e71be",
+        "current_value": null,
+        "new_value": "预算约三十万元，四季度可追加",
+        "reason": "按映射规则写回目标字段「线索预算信号」",
+        "label": "线索预算信号"
+      },
+      {
+        "operation": "update",
+        "target_object": "lead_need",
+        "target_field": "details",
+        "target_key": "exhibition_space",
+        "current_value": "既有记录：需要 2 个标准展示位（上一次拜访已录入）",
+        "new_value": "需要 2 个标准展示位，为期 3 个月\n另需 1 个临时展位用于路演",
+        "reason": "按归并键 need_type=exhibition_space 命中既有记录，更新该字段而不是新增记录；纪要中同类条目出现 2 次，已合并为一项",
+        "label": "需求明细"
+      },
+      {
+        "operation": "create",
+        "target_object": "lead_contact",
+        "target_field": "role",
+        "target_key": "jia",
+        "current_value": null,
+        "new_value": "决策人",
+        "reason": "按归并键 contact_key=jia 未命中既有记录，新建该记录",
+        "label": "联系人角色"
+      },
+      {
+        "operation": "create",
+        "target_object": "lead_contact",
+        "target_field": "role",
+        "target_key": "yi",
+        "current_value": null,
+        "new_value": "影响者",
+        "reason": "按归并键 contact_key=yi 未命中既有记录，新建该记录",
+        "label": "联系人角色"
+      },
+      {
+        "operation": "create",
+        "target_object": "follow_up_task",
+        "target_field": "owner_id",
+        "target_key": "下周三前给出展位方案",
+        "current_value": null,
+        "new_value": "44444444-4444-4444-8444-444444444444",
+        "reason": "按归并键 task_key=下周三前给出展位方案 未命中既有记录，新建该记录；负责人默认取拜访负责人",
+        "label": "待办负责人"
+      },
+      {
+        "operation": "create",
+        "target_object": "follow_up_task",
+        "target_field": "due_date",
+        "target_key": "下周三前给出展位方案",
+        "current_value": null,
+        "new_value": "2026-12-02",
+        "reason": "按归并键 task_key=下周三前给出展位方案 未命中既有记录，新建该记录；以拜访日期 2026-11-25 为基准，「下周三」取下一自然周（2026-11-30 起，周一为周首）的周三，得 2026-12-02",
+        "label": "待办截止日期"
+      },
+      {
+        "operation": "create",
+        "target_object": "follow_up_task",
+        "target_field": "owner_id",
+        "target_key": "月底前确认预算口径",
+        "current_value": null,
+        "new_value": "44444444-4444-4444-8444-444444444444",
+        "reason": "按归并键 task_key=月底前确认预算口径 未命中既有记录，新建该记录；负责人默认取拜访负责人",
+        "label": "待办负责人"
+      },
+      {
+        "operation": "create",
+        "target_object": "follow_up_task",
+        "target_field": "due_date",
+        "target_key": "月底前确认预算口径",
+        "current_value": null,
+        "new_value": "2026-11-30",
+        "reason": "按归并键 task_key=月底前确认预算口径 未命中既有记录，新建该记录；以拜访日期 2026-11-25 为基准，「月底前」取当月最后一天，得 2026-11-30",
+        "label": "待办截止日期"
+      }
+    ]
+  }
+}
